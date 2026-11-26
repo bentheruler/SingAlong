@@ -12,7 +12,7 @@
     "test:media": "tsc -p tsconfig.test.json && node --test dist-test/tests/media-detection.test.js",
     "test:lyrics": "tsc -p tsconfig.test.json && node --test dist-test/tests/lyrics-engine.test.js",
     "test": "tsc -p tsconfig.test.json && node --test dist-test/tests/media-detection.test.js dist-test/tests/lyrics-engine.test.js dist-test/tests/visual-engine.test.js",
-    "electron:dev": "npm run build:native && npm run build:electron && concurrently -k \"vite\" \"wait-on http://127.0.0.1:5173 && node electron/launch.cjs --dev\"",
+    "electron:dev": "npm run build:native && npm run build:electron && concurrently -k \"vite\" \"wait-on http://127.0.0.1:5273 && node electron/launch.cjs --dev\"",
     "electron:start": "npm run build && node electron/launch.cjs"
   },
   "dependencies": {

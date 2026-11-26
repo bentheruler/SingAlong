@@ -12,7 +12,7 @@ export default defineConfig({
   },
   server: {
     host: '127.0.0.1',
-    port: 5173,
+    port: Number(process.env.SINGALONG_DEV_PORT) || 5273,
     strictPort: true,
   },
 });

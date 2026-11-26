@@ -25,6 +25,7 @@ import {
 } from './windowState';
 
 const isDev = !app.isPackaged && process.env.FLOATING_LYRICS_DEV === '1';
+const devServerUrl = `http://127.0.0.1:${process.env.SINGALONG_DEV_PORT || '5273'}`;
 let mainWindow: BrowserWindow | null = null;
 let overlayWindow: BrowserWindow | null = null;
 let tray: Tray | null = null;
@@ -187,7 +188,7 @@ function createMainWindow() {
   });
 
   if (isDev) {
-    mainWindow.loadURL('http://127.0.0.1:5173?view=main');
+    mainWindow.loadURL(`${devServerUrl}?view=main`);
   } else {
     mainWindow.loadFile(path.join(__dirname, '../dist/index.html'), {
       query: { view: 'main' },
@@ -258,7 +259,7 @@ function createOverlayWindow() {
   applyOverlayWindowFlags(overlayWindow);
 
   if (isDev) {
-    overlayWindow.loadURL('http://127.0.0.1:5173?view=overlay');
+    overlayWindow.loadURL(`${devServerUrl}?view=overlay`);
   } else {
     overlayWindow.loadFile(path.join(__dirname, '../dist/index.html'), {
       query: { view: 'overlay' },
