@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "lib": ["ES2022", "DOM"],
+    "skipLibCheck": true,
+    "moduleResolution": "node",
+    "strict": true,
+    "outDir": "dist-test",
+    "esModuleInterop": true
+  },
+  "include": [
+    "electron/media/**/*.ts",
+    "electron/lyrics/**/*.ts",
+    "electron/windowState.ts",
+    "src/utils/lrcParser.ts",
+    "src/utils/wordTiming.ts",
+    "src/utils/artworkPalette.ts",
+    "src/types/lyrics.ts",
+    "tests/**/*.ts"
+  ]
+}
