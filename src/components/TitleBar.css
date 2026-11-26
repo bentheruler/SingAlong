@@ -1,0 +1,65 @@
+.fl-titlebar {
+  height: var(--titlebar-height);
+  min-height: var(--titlebar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--glass-border-subtle);
+  -webkit-app-region: drag;
+}
+
+.fl-titlebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.fl-sidebar-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  -webkit-app-region: no-drag;
+}
+
+.fl-sidebar-toggle-btn:hover {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.fl-logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--accent-subtle);
+  color: var(--accent-primary);
+}
+
+.fl-titlebar-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.fl-titlebar-subtitle {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  padding-left: 6px;
+  border-left: 1px solid var(--glass-border);
+}
+
+.fl-titlebar-caption-spacer {
+  width: 138px;
+  flex-shrink: 0;
+}
