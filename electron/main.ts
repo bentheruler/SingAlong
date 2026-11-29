@@ -1,3 +1,4 @@
+import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
 import {
@@ -117,6 +118,17 @@ function createTrayIcon(): Electron.NativeImage {
   return nativeImage.createFromBuffer(png);
 }
 
+function getAppWindowIcon(): Electron.NativeImage {
+  const iconPath = path.join(__dirname, '../build/icon.png');
+  if (fs.existsSync(iconPath)) {
+    const img = nativeImage.createFromPath(iconPath);
+    if (!img.isEmpty()) {
+      return img;
+    }
+  }
+  return createTrayIcon();
+}
+
 function broadcastOverlayVisibility() {
   const visible = Boolean(overlayWindow && !overlayWindow.isDestroyed() && overlayWindow.isVisible());
   if (mainWindow && !mainWindow.isDestroyed()) {
@@ -171,7 +183,8 @@ function createMainWindow() {
     height: 740,
     minWidth: 920,
     minHeight: 640,
-    title: 'Floating Lyrics',
+    title: 'SingAlong',
+    icon: getAppWindowIcon(),
     backgroundColor: '#0b0d10',
     frame: true,
     titleBarStyle: 'hidden',
@@ -386,7 +399,7 @@ function createTray() {
   tray = new Tray(icon);
   const contextMenu = Menu.buildFromTemplate([
     {
-      label: 'Open Floating Lyrics',
+      label: 'Open SingAlong',
       click: () => {
         if (!mainWindow || mainWindow.isDestroyed()) {
           createMainWindow();
@@ -415,7 +428,7 @@ function createTray() {
     },
     { type: 'separator' },
     {
-      label: 'Quit Floating Lyrics',
+      label: 'Quit SingAlong',
       click: () => {
         isQuitting = true;
         app.quit();
@@ -423,7 +436,7 @@ function createTray() {
     },
   ]);
 
-  tray.setToolTip('Floating Lyrics');
+  tray.setToolTip('SingAlong');
   tray.setContextMenu(contextMenu);
   tray.on('double-click', () => {
     if (!mainWindow || mainWindow.isDestroyed()) {
@@ -435,7 +448,26 @@ function createTray() {
   });
 }
 
+const gotSingleInstanceLock = app.requestSingleInstanceLock();
+
+if (!gotSingleInstanceLock) {
+  app.quit();
+} else {
+  app.on('second-instance', () => {
+    if (!mainWindow || mainWindow.isDestroyed()) {
+      createMainWindow();
+      return;
+    }
+    if (mainWindow.isMinimized()) {
+      mainWindow.restore();
+    }
+    mainWindow.show();
+    mainWindow.focus();
+  });
+}
+
 app.whenReady().then(() => {
+  if (!gotSingleInstanceLock) return;
   const userDataDir = app.getPath('userData');
   windowStateStore = new WindowStateStore(path.join(userDataDir, 'window-state.json'));
 

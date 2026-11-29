@@ -6,8 +6,11 @@
   "scripts": {
     "dev": "vite",
     "build:native": "node scripts/build-native.cjs",
+    "build:icon": "node scripts/generate-icon.cjs",
     "build:electron": "tsc -p tsconfig.electron.json",
     "build": "npm run build:native && tsc && vite build && tsc -p tsconfig.electron.json",
+    "dist": "npm run build:icon && npm run build && electron-builder --win",
+    "dist:dir": "npm run build:icon && npm run build && electron-builder --win --dir",
     "preview": "vite preview",
     "test:media": "tsc -p tsconfig.test.json && node --test dist-test/tests/media-detection.test.js",
     "test:lyrics": "tsc -p tsconfig.test.json && node --test dist-test/tests/lyrics-engine.test.js",
@@ -28,8 +31,51 @@
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.1.2",
     "electron": "^34.2.0",
+    "electron-builder": "^26.18.0",
+    "rcedit": "^5.0.2",
     "typescript": "^5.7.3",
     "vite": "^6.1.0",
     "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.singalong.app",
+    "productName": "SingAlong",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "dist-native/gsmtc-bridge.exe",
+        "to": "dist-native/gsmtc-bridge.exe"
+      }
+    ],
+    "afterPack": "scripts/after-pack.cjs",
+    "win": {
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SingAlong",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "SingAlong-${version}-portable.exe"
+    }
   }
 }
